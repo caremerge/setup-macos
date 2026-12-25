@@ -3,10 +3,21 @@
     url: https://git.io/n-install
     dest: /tmp/n-install
     mode: "744"
+# Keep the pinned release on a supported Node.js line; existing ~/n setups are
+# switched to it on the next run.
 - name: install nodejs
-  shell: cat /tmp/n-install | bash -s -- -y 12.16.2
+  shell: |
+    set -e
+    if [ ! -x "$N_PREFIX/bin/n" ]; then
+      cat /tmp/n-install | bash -s -- -y 26.15.1
+    else
+      "$N_PREFIX/bin/n-update" -y
+      "$N_PREFIX/bin/n" 26.15.1
+    fi
   args:
-    creates: "{{ansible_user_dir}}/n"
+    creates: "{{ansible_user_dir}}/n/n/versions/node/26.15.1"
+  environment:
+    N_PREFIX: "{{ansible_user_dir}}/n"
 - name: Install global NPM packages.
   npm:
     name: "{{ item }}"
