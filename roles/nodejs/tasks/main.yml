@@ -9,9 +9,11 @@
     creates: "{{ansible_user_dir}}/n"
 - name: Install global NPM packages.
   npm:
-    name: "{{ item }}"
+    name: "{{ item.name }}"
+    version: "{{ item.version }}"
     state: present
     global: true
+    ignore_scripts: true
     #executable: "{{ansible_user_dir}}/n/bin/npm"
   with_items: "{{ npm_packages }}"
   environment:
