@@ -1,4 +1,9 @@
+# Exact versions only; review each upgrade before changing a pin.
+# These are the newest releases that still support the Node 12 installed by this role.
 npm_packages:
-  - bunyan
-  - node-dev
-  - tldr
+  - name: bunyan
+    version: "1.8.15"
+  - name: node-dev
+    version: "7.4.3"
+  - name: tldr
+    version: "3.3.8"
