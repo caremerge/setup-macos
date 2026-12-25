@@ -1,12 +1,19 @@
+# The installer is pinned to n-install v0.6.5 and verified before it is run;
+# update the commit and checksum together when upgrading.
 - name: download n-install
   get_url:
-    url: https://git.io/n-install
-    dest: /tmp/n-install
-    mode: "744"
+    url: https://raw.githubusercontent.com/mklement0/n-install/9e4066ea882bc4c23413e7d66879bc9917451ae5/bin/n-install
+    dest: "{{ ansible_user_dir }}/.n-install"
+    mode: "0700"
+    checksum: "sha256:1f645d9bd5edfbac6c6ad05b5791e60bfcbf568fd651007172f33e2cd469314d"
 - name: install nodejs
-  shell: cat /tmp/n-install | bash -s -- -y 12.16.2
+  command: bash "{{ ansible_user_dir }}/.n-install" -y 12.16.2
   args:
     creates: "{{ansible_user_dir}}/n"
+- name: remove n-install
+  file:
+    path: "{{ ansible_user_dir }}/.n-install"
+    state: absent
 - name: Install global NPM packages.
   npm:
     name: "{{ item }}"
