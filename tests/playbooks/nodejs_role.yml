@@ -1,0 +1,11 @@
+---
+# Runs the product nodejs role (the same role macos-setup.yml imports).
+# The regression test starts at the global npm install so the earlier
+# n-install download is left out of this check.
+- hosts: localhost
+  gather_facts: true
+  vars:
+    ansible_python_interpreter: auto
+  tasks:
+    - import_role:
+        name: nodejs
